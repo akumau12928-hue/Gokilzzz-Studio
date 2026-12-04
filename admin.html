@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - GOKILZZZ STUDIO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <header class="navbar">
+        <a href="dashboard.html" class="logo">GOKILZZZ STUDIO <span class="admin-badge">ADMIN</span></a>
+        <div class="nav-right">
+            <a href="dashboard.html?preview=1" class="btn-outline">LIHAT WEB</a>
+            <button type="button" id="adminLogoutBtn" class="btn-outline btn-danger-outline">KELUAR</button>
+        </div>
+    </header>
+
+    <main class="admin-wrapper" id="adminMainContent" style="display: none;">
+        <!-- KPI SUMMARY -->
+        <section class="kpi-grid">
+            <div class="kpi-card kpi-highlight">
+                <span class="kpi-label">PERLU VERIFIKASI</span>
+                <h3 class="kpi-value" id="kpiPending">0</h3>
+                <span class="kpi-sub">Menunggu pengecekan bukti</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-label">JADWAL HARI INI</span>
+                <h3 class="kpi-value" id="kpiToday">0</h3>
+                <span class="kpi-sub" id="kpiTodayDate">-</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-label">PENDAPATAN TERVERIFIKASI</span>
+                <h3 class="kpi-value" id="kpiRevenue">Rp 0</h3>
+                <span class="kpi-sub">Total seluruh transaksi sah</span>
+            </div>
+        </section>
+
+        <!-- NAVIGATION TABS -->
+        <div class="admin-main-tabs">
+            <button type="button" class="main-tab active" data-target="tabBookings">DAFTAR PESANAN</button>
+            <button type="button" class="main-tab" data-target="tabSlotControl">KONTROL JADWAL (ENABLE / DISABLE)</button>
+        </div>
+
+        <!-- TAB 1: DAFTAR PESANAN -->
+        <section id="tabBookings" class="admin-section active">
+            <div class="toolbar">
+                <div class="status-filters">
+                    <button type="button" class="filter-chip active" data-status="MENUNGGU VERIFIKASI">Menunggu Verifikasi</button>
+                    <button type="button" class="filter-chip" data-status="TERVERIFIKASI">Terverifikasi</button>
+                    <button type="button" class="filter-chip" data-status="DITOLAK">Ditolak</button>
+                    <button type="button" class="filter-chip" data-status="ALL">Semua</button>
+                </div>
+                <div class="search-filters">
+                    <input type="date" id="filterBookingDate" title="Filter tanggal booking">
+                    <input type="text" id="searchBookingInput" placeholder="Cari kode GKZ / nama / WA...">
+                    <button type="button" id="resetFilterBtn" class="btn-small">RESET</button>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>KODE & WAKTU ORDER</th>
+                            <th>PELANGGAN</th>
+                            <th>PAKET & JADWAL</th>
+                            <th>TOTAL & PENGIRIM</th>
+                            <th>STATUS</th>
+                            <th>AKSI</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookingsTableBody">
+                        <tr><td colspan="6" class="table-empty">Memuat data pesanan...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- TAB 2: KONTROL JADWAL PER PAKET -->
+        <section id="tabSlotControl" class="admin-section">
+            <div class="slot-control-header">
+                <div>
+                    <h2 class="section-heading">ATUR KETERSEDIAAN JAM PER PAKET</h2>
+                    <p class="section-desc">Buka paksa (Enable) jam yang sudah ter-booking agar bisa dipesan ulang, atau tutup (Disable) jam tertentu per paket.</p>
+                </div>
+                <div class="slot-picker-controls">
+                    <div class="control-group">
+                        <label for="slotDateInput">TANGGAL</label>
+                        <input type="date" id="slotDateInput">
+                    </div>
+                    <div class="control-group">
+                        <label for="slotPackageSelect">PAKET STUDIO</label>
+                        <select id="slotPackageSelect">
+                            <option value="">Memuat paket...</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slot-legend">
+                <span><i class="dot dot-available"></i> Tersedia (Normal)</span>
+                <span><i class="dot dot-booked"></i> Ter-booking (Terkunci)</span>
+                <span><i class="dot dot-enabled"></i> Dibuka Paksa Admin (Enabled)</span>
+                <span><i class="dot dot-disabled"></i> Ditutup Admin (Disabled)</span>
+            </div>
+
+            <div class="admin-slots-grid" id="adminSlotsGrid">
+                <p class="table-empty">Pilih tanggal dan paket untuk memuat jadwal.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL VERIFIKASI BUKTI PEMBAYARAN -->
+    <div class="modal-backdrop" id="proofModal" style="display: none;">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="modalBookingCode">GKZ-00000000-0000</h3>
+                <button type="button" id="closeProofModal" class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-info-grid">
+                    <div><span>Pelanggan:</span> <strong id="modalCustomer">-</strong></div>
+                    <div><span>WhatsApp:</span> <strong id="modalWa">-</strong></div>
+                    <div><span>Paket:</span> <strong id="modalPackage">-</strong></div>
+                    <div><span>Jadwal:</span> <strong id="modalSchedule">-</strong></div>
+                    <div><span>Nama Pengirim:</span> <strong id="modalSender">-</strong></div>
+                    <div><span>Total Bayar:</span> <strong id="modalTotal" class="gold-text">-</strong></div>
+                </div>
+                <div class="proof-image-wrapper">
+                    <img id="modalProofImg" src="" alt="Bukti Transfer">
+                    <a id="modalProofLink" href="#" target="_blank" class="open-full-link">Buka gambar ukuran penuh &#8599;</a>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="modalRejectBtn" class="btn-action btn-reject">TOLAK PESANAN</button>
+                <button type="button" id="modalApproveBtn" class="btn-action btn-approve">VERIFIKASI & TERIMA</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

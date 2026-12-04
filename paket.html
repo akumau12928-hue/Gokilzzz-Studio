@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paket Sewa - GOKILZZZ STUDIO</title>
+    <!-- Google Fonts: Montserrat & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="dashboard.html" class="logo">GOKILZZZ STUDIO</a>
+        <nav class="nav-links">
+            <a href="fasilitas.html">FASILITAS</a>
+            <a href="paket.html" class="active">PAKET</a>
+            <a href="galeri.html">GALERI</a>
+            <a href="booking.html">BOOKING</a>
+        </nav>
+        <a href="login.html" class="btn-auth">DAFTAR/MASUK</a>
+    </header>
+
+    <!-- KONTEN PAKET -->
+    <main class="page-container">
+        <h1 class="main-title-page">Pilih Paket Sewa</h1>
+
+        <div class="pricing-container">
+            <!-- Card 1: Studio Standart -->
+            <div class="pricing-card">
+                <div>
+                    <div class="package-type">STUDIO STANDART</div>
+                    <div class="price-wrapper">
+                        <span class="price">Rp 150.000</span>
+                        <span class="duration">/1 jam</span>
+                    </div>
+                    <ul class="features-list">
+                        <li><span class="checkmark">✓</span> Minimum 1 jam</li>
+                        <li><span class="checkmark">✓</span> Akses studio biasa</li>
+                        <li><span class="checkmark">✓</span> Teknisi standby</li>
+                    </ul>
+                </div>
+                <a href="booking.html?paket=Studio+Standart" class="btn-select">PILIH PAKET INI</a>
+            </div>
+
+            <!-- Card 2: Studio Medium -->
+            <div class="pricing-card">
+                <div>
+                    <div class="package-type">STUDIO MEDIUM</div>
+                    <div class="price-wrapper">
+                        <span class="price">Rp 250.000</span>
+                        <span class="duration">/1 jam</span>
+                    </div>
+                    <ul class="features-list">
+                        <li><span class="checkmark">✓</span> Minimum 1 jam</li>
+                        <li><span class="checkmark">✓</span> Akses studio medium</li>
+                        <li><span class="checkmark">✓</span> Effect semua alat</li>
+                        <li><span class="checkmark">✓</span> Teknisi standby</li>
+                    </ul>
+                </div>
+                <a href="booking.html?paket=Studio+Medium" class="btn-select">PILIH PAKET INI</a>
+            </div>
+
+            <!-- Card 3: Studio Profesional -->
+            <div class="pricing-card">
+                <div>
+                    <div class="package-type">STUDIO PROFESIONAL</div>
+                    <div class="price-wrapper">
+                        <span class="price">Rp 700.000</span>
+                        <span class="duration">/2 jam</span>
+                    </div>
+                    <ul class="features-list">
+                        <li><span class="checkmark">✓</span> Minimum 2 jam</li>
+                        <li><span class="checkmark">✓</span> Akses studio profesional</li>
+                        <li><span class="checkmark">✓</span> Mixing & mastering pro</li>
+                        <li><span class="checkmark">✓</span> Effect semua alat</li>
+                        <li><span class="checkmark">✓</span> Support rekaman</li>
+                        <li><span class="checkmark">✓</span> Teknisi standby</li>
+                    </ul>
+                </div>
+                <a href="booking.html?paket=Studio+Profesional" class="btn-select">PILIH PAKET INI</a>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+
+    <script src="js/main.js"></script>
+
+</body>
+</html>
