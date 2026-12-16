@@ -7,8 +7,7 @@ Aplikasi web sistem pemesanan (*booking*) studio musik secara daring yang dileng
 ---
 
 ## 🌐 Live Demo
-* **Website Produksi:** [https://gokilzzz-studio.vercel.app](https://gokilzzz-studio.vercel.app) *(sesuaikan dengan URL Vercel kamu)*
-
+* **Website Produksi:** [https://gokilzzz-studio.vercel.app]
 ---
 
 ## ✨ Fitur Utama
